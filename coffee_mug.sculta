@@ -1,0 +1,77 @@
+# First Sculta 3D Project: Ceramic Coffee Mug on a Walnut Coaster
+# Every line builds or refines real, watertight 3D geometry (units: millimeters).
+
+units("mm")
+
+# ------------------------------------------------------------------
+# 1. Walnut Wood Coaster (diameter 100 mm, height 8 mm, recessed center)
+# ------------------------------------------------------------------
+coaster = revolve([
+    (0.0,  0.0),
+    (47.5, 0.0),
+    (50.0, 2.0),
+    (50.0, 6.5),
+    (48.5, 8.0),
+    (43.2, 8.0),
+    (42.2, 6.8),
+    (41.8, 6.0),
+    (0.0,  6.0)
+], segs=72)
+  | mat("walnut", color=(0.40, 0.23, 0.12), roughness=0.58)
+  | smooth(35)
+
+# ------------------------------------------------------------------
+# 2. Glazed Ceramic Mug (sits flush on the coaster recess at z = 6 mm)
+# ------------------------------------------------------------------
+_mug_vessel = revolve([
+    # Subtle recessed ceramic foot ring resting at z = 6.0
+    (0.0,  6.8),
+    (30.5, 6.8),
+    (32.0, 6.0),
+    (36.5, 6.0),
+    # Smoothly curved outer belly rising to a slightly flared lip
+    (38.6, 8.0),
+    (39.8, 13.0),
+    (40.2, 22.0),
+    (41.0, 88.0),
+    (41.0, 98.2),
+    # Softly rounded drinking rim (top at z = 101 mm)
+    (40.1, 100.3),
+    (38.6, 101.0),
+    (37.0, 100.3),
+    (36.1, 98.2),
+    # Smooth inner cavity going down to the mug floor
+    (35.3, 22.0),
+    (34.4, 15.8),
+    (31.2, 12.2),
+    (25.5, 11.2),
+    (0.0,  11.0)
+], segs=72)
+
+# Ergonomic curved handle (slightly oval cross-section, trimmed inside the mug wall)
+_handle_inner_trim = cyl(37.6, 110.0, segs=72, at=(0, 0, 55))
+_handle = arc_tube(center=(0, 0, 0), rx=27.0, rz=27.0, start=-84, end=84, r=5.6)
+  | scale(1.0, 0.78, 1.0)
+  | move(36.0, 0.0, 56.0)
+  | cut(_handle_inner_trim)
+
+mug = _mug_vessel
+  | add(_handle)
+  | mat("ceramic_teal", color=(0.13, 0.45, 0.50), roughness=0.20)
+  | smooth(40)
+
+# ------------------------------------------------------------------
+# 3. Hot Coffee Inside the Mug (up to z = 85 mm)
+# ------------------------------------------------------------------
+coffee = revolve([
+    (0.0,  11.1),
+    (25.4, 11.3),
+    (31.0, 12.3),
+    (34.2, 15.9),
+    (35.1, 22.0),
+    (35.8, 85.0),
+    (35.3, 84.5),
+    (0.0,  84.5)
+], segs=72)
+  | mat("espresso", color=(0.24, 0.11, 0.05), roughness=0.38)
+  | smooth(35)
