@@ -99,10 +99,10 @@ def build_sculta_script(t: float) -> str:
         ("face_yn", ( 0, -1,  0), ( 90,   0, 0), 5, True),
     ]
 
-    # Beat 3b (0.62 - 0.78): 3D "AI" Emblem spins cleanly around its center and seats into front plate
+    # Beat 3b (0.62 - 0.78): 3D "SRIJITA" Emblem glides in cleanly and seats into front nameplate
     ai_raw = seg(t, 0.62, 0.78)
     ai_p = ease_out_back(ai_raw, overshoot=1.05)
-    ai_y = -(39.6 + 84.0 * (1.0 - ai_p))
+    ai_y = -(39.8 + 84.0 * (1.0 - ai_p))
     ai_spin = 180.0 * (1.0 - ease_out_cubic(seg(t, 0.62, 0.76)))
 
     # Floating Tech Halo beneath the cube (clean breathing room inside 16:9 frame)
@@ -111,25 +111,25 @@ def build_sculta_script(t: float) -> str:
     halo_rot = t * 120.0
 
     lines = [
-        '# AI / Tech Cube Assembling — Generated Sculta-Pipe Frame',
+        '# SRIJITA Tech Cube Assembling — Generated Sculta-Pipe Frame',
         'units("mm")',
         '',
-        '# 1. Glowing Neural Core + Dual Spinning Gyro Rings',
+        '# 1. Luminous Creme Neural Core + Dual Spinning Gyro Rings',
         f'core = icosphere({core_r:.3f}, subdiv=2)',
         f'  | move(0, 0, {float_z:.3f})',
-        '  | mat("neural_core", color=(0.04, 0.86, 0.98), metallic=0.15, roughness=0.15, emissive=(0.08, 0.70, 0.88))',
+        '  | mat("neural_core", color=(0.95, 0.88, 0.72), metallic=0.12, roughness=0.22, emissive=(0.45, 0.39, 0.28))',
         '  | flat()',
         '',
         f'ring_outer = torus({23.2 * ring_scale:.3f}, {2.0 * ring_scale:.3f}, segs=48, rings=16)',
         f'  | rot({r1_rx:.2f}, {r1_ry:.2f}, {r1_rz:.2f})',
         f'  | move(0, 0, {float_z:.3f})',
-        '  | mat("gold_gyro", color=(0.95, 0.73, 0.20), metallic=0.84, roughness=0.20)',
+        '  | mat("gold_gyro", color=(0.88, 0.70, 0.32), metallic=0.82, roughness=0.22)',
         '  | smooth(40)',
         '',
         f'ring_inner = torus({19.4 * ring_scale:.3f}, {1.5 * ring_scale:.3f}, segs=48, rings=14)',
         f'  | rot({r2_rx:.2f}, {r2_ry:.2f}, {r2_rz:.2f})',
         f'  | move(0, 0, {float_z:.3f})',
-        '  | mat("cyan_gyro", color=(0.35, 0.92, 1.00), metallic=0.40, roughness=0.18)',
+        '  | mat("creme_gyro", color=(0.97, 0.91, 0.78), metallic=0.28, roughness=0.22)',
         '  | smooth(40)',
         '',
         '# 2. Six Optical Interconnect Bus Pins',
@@ -155,16 +155,16 @@ def build_sculta_script(t: float) -> str:
             f'{bname} = _bus_proto | rot({rx}, {ry}, {rz}) | move({bx:.3f}, {by:.3f}, {bz:.3f})'
         )
 
-    # 2b. Glowing Cyan Energy Seam Frame (3 orthogonal hollow square light rings seated inside the 10 mm channels)
+    # 2b. Luminous Creme Energy Seam Frame (3 orthogonal hollow square light rings seated inside the 10 mm channels)
     if rail_p > 0.01:
         rail_sz = 69.0 * (0.35 + 0.65 * rail_p)
         hole_sz = max(4.0, rail_sz - 6.0)
         lines += [
             '',
-            '# 2b. Luminous Cyan Energy Seam Frame pulsing inside the 10 mm channels',
+            '# 2b. Luminous Creme Energy Seam Frame pulsing inside the 10 mm channels',
             f'_seam_ring = box({rail_sz:.3f}, {rail_sz:.3f}, 2.4)',
             f'  | cut(box({hole_sz:.3f}, {hole_sz:.3f}, 6.0))',
-            '  | mat("energy_rail", color=(0.05, 0.88, 0.99), metallic=0.20, roughness=0.16, emissive=(0.10, 0.78, 0.92))',
+            '  | mat("energy_rail", color=(0.96, 0.89, 0.74), metallic=0.15, roughness=0.22, emissive=(0.42, 0.36, 0.25))',
             '  | flat()',
             f'seam_xy = _seam_ring | move(0, 0, {float_z:.3f})',
             f'seam_xz = _seam_ring | rot(90, 0, 0) | move(0, 0, {float_z:.3f})',
@@ -213,20 +213,20 @@ def build_sculta_script(t: float) -> str:
             f'pip_{idx} = _corner_pip {rot_chain} | move({cx:.3f}, {cy:.3f}, {cz:.3f})'
         )
 
-    # 4. Six Anodized Cobalt Aperture Face Plates
+    # 4. Six Deep Slate-Indigo Aperture Face Plates & Wide Front Nameplate
     lines += [
         '',
-        '# 4. Six Cobalt Aperture Face Plates locking into the cube seams',
+        '# 4. Six Face Plates locking into the cube seams (wide front bezel for SRIJITA)',
         '_plate_open = box(35.0, 35.0, 4.0)',
         '  | bevel(all, 1.1, segs=2)',
         '  | cut(cyl(12.6, 10.0, segs=36))',
-        '  | mat("tech_cobalt", color=(0.15, 0.38, 0.88), metallic=0.45, roughness=0.24)',
+        '  | mat("tech_indigo", color=(0.16, 0.24, 0.44), metallic=0.45, roughness=0.26)',
         '  | smooth(32)',
         '',
-        '_plate_front = box(38.0, 38.0, 4.4)',
-        '  | bevel(all, 1.1, segs=2)',
-        '  | cut(box(31.0, 23.0, 2.6, at=(0, 0, 1.4)))',
-        '  | mat("tech_cobalt", color=(0.15, 0.38, 0.88), metallic=0.45, roughness=0.24)',
+        '_plate_front = box(72.0, 24.0, 4.6)',
+        '  | bevel(all, 1.2, segs=2)',
+        '  | cut(box(65.5, 16.5, 2.6, at=(0, 0, 1.5)))',
+        '  | mat("tech_indigo", color=(0.16, 0.24, 0.44), metallic=0.45, roughness=0.26)',
         '  | smooth(32)',
     ]
 
@@ -246,23 +246,23 @@ def build_sculta_script(t: float) -> str:
             f'{fname} = {proto} | rot({rx}, {ry}, {rz}) | move({fx:.3f}, {fy:.3f}, {fz:.3f})'
         )
 
-    # 5. 3D "AI" Hero Badge spinning cleanly around its own normal and locking into the front -Y pocket
+    # 5. 3D "SRIJITA" Hero Badge spinning cleanly around its own normal and locking into the front -Y pocket
     if ai_raw > 0.001:
         lines += [
             '',
-            '# 5. Extruded 3D "AI" Emblem locking onto the front hero plate',
-            'ai_badge = text3d("AI", height=16.5, depth=3.6)',
+            '# 5. Extruded 3D "SRIJITA" Emblem locking onto the front hero nameplate',
+            'name_badge = text3d("SRIJITA", height=10.2, depth=3.6)',
             f'  | rot(0, 0, {ai_spin:.2f})',
             '  | rot(90, 0, 0)',
             f'  | move(0, {ai_y:.3f}, {float_z:.3f})',
-            '  | mat("ai_emblem", color=(0.06, 0.90, 0.99), metallic=0.25, roughness=0.15, emissive=(0.10, 0.72, 0.88))',
+            '  | mat("creme_emblem", color=(0.98, 0.92, 0.79), metallic=0.14, roughness=0.20, emissive=(0.48, 0.42, 0.30))',
             '  | flat()',
         ]
 
-    # 6. Floating Structural Base Halo with 4 Cyan Status Ticks
+    # 6. Floating Structural Base Halo with 4 Creme Status Ticks
     lines += [
         '',
-        '# 6. Floating Base Halo Ring + 4 Cyan Ticks',
+        '# 6. Floating Base Halo Ring + 4 Creme Ticks',
         'base_halo = pipe(56.0, 51.5, 2.2, segs=64)',
         f'  | move(0, 0, {halo_z:.3f})',
         '  | mat("halo_slate", color=(0.24, 0.28, 0.36), metallic=0.65, roughness=0.30)',
@@ -272,7 +272,7 @@ def build_sculta_script(t: float) -> str:
         '  | radial(4, axis=z)',
         f'  | rot(0, 0, {halo_rot:.2f})',
         f'  | move(0, 0, {halo_z + 0.3:.3f})',
-        '  | mat("tick_cyan", color=(0.06, 0.88, 0.98), metallic=0.25, roughness=0.20)',
+        '  | mat("tick_creme", color=(0.95, 0.88, 0.73), metallic=0.20, roughness=0.22)',
         '  | flat()',
     ]
 

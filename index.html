@@ -3,27 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Tech Cube — 3D Motion Graphic Showcase</title>
-  <meta name="description" content="3D motion graphic and interactive 3D models built with Sculta." />
+  <title>SRIJITA — 3D Tech Cube Motion Graphic Showcase</title>
+  <meta name="description" content="Custom SRIJITA 3D Tech Cube motion graphic and interactive 3D models built with Sculta." />
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f1626;
-      --surface-2: #151f36;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --cobalt: #3b82f6;
-      --gold: #f59e0b;
+      --bg: #0b0d14;
+      --surface: #131724;
+      --surface-2: #1a2033;
+      --border: rgba(245, 230, 200, 0.16);
+      --text: #faf6ee;
+      --muted: #b8b0a2;
+      --creme: #f5e6c8;
+      --creme-soft: #fdecc8;
+      --gold: #dfb25c;
+      --indigo: #293d70;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(900px 500px at 50% -10%, rgba(34, 211, 238, 0.14), transparent 65%),
-        radial-gradient(700px 420px at 90% 15%, rgba(59, 130, 246, 0.12), transparent 60%),
+        radial-gradient(900px 500px at 50% -10%, rgba(245, 230, 200, 0.13), transparent 65%),
+        radial-gradient(700px 420px at 90% 15%, rgba(223, 178, 92, 0.10), transparent 60%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -44,9 +45,9 @@
       gap: 8px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(34, 211, 238, 0.10);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      color: var(--cyan);
+      background: rgba(245, 230, 200, 0.10);
+      border: 1px solid rgba(245, 230, 200, 0.30);
+      color: var(--creme);
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.04em;
@@ -60,7 +61,7 @@
       margin-bottom: 10px;
     }
     h1 span {
-      background: linear-gradient(135deg, #22d3ee, #60a5fa 60%, #fbbf24);
+      background: linear-gradient(135deg, #fff6e5, #f5e2ba 55%, #dfb25c);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -76,12 +77,12 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.50);
       margin-bottom: 28px;
     }
     .video-box {
       position: relative;
-      background: #eef2f7;
+      background: #eef0f5;
       aspect-ratio: 16 / 9;
       width: 100%;
     }
@@ -107,7 +108,7 @@
       font-size: 13px;
       color: var(--muted);
     }
-    .stats strong { color: var(--text); font-weight: 600; }
+    .stats strong { color: var(--creme); font-weight: 600; }
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -126,15 +127,15 @@
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.95; }
     .btn-primary {
-      background: linear-gradient(135deg, #06b6d4, #2563eb);
-      color: #ffffff;
+      background: linear-gradient(135deg, #f5e6c8, #dfb25c);
+      color: #141210;
     }
     .btn-ghost {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-ghost:hover { border-color: rgba(34, 211, 238, 0.45); }
+    .btn-ghost:hover { border-color: rgba(245, 230, 200, 0.50); }
     .section-title {
       font-size: 1.25rem;
       font-weight: 700;
@@ -162,7 +163,7 @@
     model-viewer {
       width: 100%;
       height: 340px;
-      background: radial-gradient(circle at 50% 40%, #1b2844, #0b1120);
+      background: radial-gradient(circle at 50% 40%, #242a3d, #0f121c);
       --poster-color: transparent;
     }
     .model-info {
@@ -195,7 +196,7 @@
     .beat-tag {
       font-size: 11px;
       font-weight: 700;
-      color: var(--cyan);
+      color: var(--creme);
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin-bottom: 4px;
@@ -210,38 +211,38 @@
       color: var(--muted);
       font-size: 13px;
     }
-    footer a { color: var(--cyan); text-decoration: none; }
+    footer a { color: var(--creme); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">Sculta 3D · AI Motion Graphics</div>
-      <h1><span>AI / Tech Cube</span> Assembling</h1>
+      <div class="badge">Sculta 3D · Creme Edition</div>
+      <h1><span>SRIJITA</span> Tech Cube</h1>
       <p class="subtitle">
-        A 37-part parametric 3D motion graphic generated from code, strictly verified as watertight geometry, and rendered in 2 seconds.
+        A custom 37-part parametric 3D motion graphic in obsidian, deep indigo, brushed gold, and warm creme — built from code and verified watertight.
       </p>
     </header>
 
     <section class="hero-card">
       <div class="video-box">
-        <video autoplay loop muted playsinline controls poster="ai_tech_cube_hero.png">
-          <source src="ai_tech_cube.mp4" type="video/mp4" />
-          <img src="ai_tech_cube.gif" alt="AI Tech Cube Assembling animation" />
+        <video autoplay loop muted playsinline controls poster="ai_tech_cube_hero.png?v=2">
+          <source src="ai_tech_cube.mp4?v=2" type="video/mp4" />
+          <img src="ai_tech_cube.gif?v=2" alt="SRIJITA Tech Cube Assembling animation" />
         </video>
       </div>
       <div class="card-bar">
         <div class="stats">
           <span><strong>1280×720</strong> HD · 30 FPS</span>
           <span><strong>37</strong> Watertight Parts</span>
-          <span><strong>2.07 s</strong> Total Render Time</span>
+          <span><strong>Creme &amp; Gold</strong> Edition</span>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="ai_tech_cube.mp4" download>Download MP4</a>
-          <a class="btn btn-ghost" href="ai_tech_cube.gif" download>GIF</a>
-          <a class="btn btn-ghost" href="ai_tech_cube.glb" download>3D (.glb)</a>
-          <a class="btn btn-ghost" href="ai_tech_cube.stl" download>3D Print (.stl)</a>
+          <a class="btn btn-primary" href="ai_tech_cube.mp4" download="srijita_tech_cube.mp4">Download MP4</a>
+          <a class="btn btn-ghost" href="ai_tech_cube.gif" download="srijita_tech_cube.gif">GIF</a>
+          <a class="btn btn-ghost" href="ai_tech_cube.glb" download="srijita_tech_cube.glb">3D (.glb)</a>
+          <a class="btn btn-ghost" href="ai_tech_cube.stl" download="srijita_tech_cube.stl">3D Print (.stl)</a>
         </div>
       </div>
     </section>
@@ -252,9 +253,9 @@
     <div class="grid">
       <article class="model-card">
         <model-viewer
-          src="ai_tech_cube.glb"
-          poster="ai_tech_cube_hero.png"
-          alt="Assembled AI Tech Cube 3D model"
+          src="ai_tech_cube.glb?v=2"
+          poster="ai_tech_cube_hero.png?v=2"
+          alt="Assembled SRIJITA Tech Cube 3D model"
           camera-controls
           auto-rotate
           auto-rotate-delay="400"
@@ -263,11 +264,11 @@
           camera-orbit="35deg 68deg 105%"
         ></model-viewer>
         <div class="model-info">
-          <h3>AI Tech Cube (Assembled)</h3>
-          <p>Faceted cyan neural core, dual gyro rings, titanium bus pins, 8 beveled obsidian corner armor blocks, 6 cobalt aperture plates, and 3D "AI" badge.</p>
+          <h3>SRIJITA Tech Cube (Creme Edition)</h3>
+          <p>Warm creme neural core, dual gold &amp; creme gyro rings, titanium bus pins, 8 beveled obsidian corner armor blocks, deep indigo aperture plates, and 3D "SRIJITA" emblem.</p>
           <div class="actions">
-            <a class="btn btn-ghost" href="ai_tech_cube.glb" download>Download GLB</a>
-            <a class="btn btn-ghost" href="ai_tech_cube.stl" download>Download STL</a>
+            <a class="btn btn-ghost" href="ai_tech_cube.glb" download="srijita_tech_cube.glb">Download GLB</a>
+            <a class="btn btn-ghost" href="ai_tech_cube.stl" download="srijita_tech_cube.stl">Download STL</a>
             <a class="btn btn-ghost" href="ai_tech_cube.sculta" target="_blank">View Recipe</a>
           </div>
         </div>
@@ -302,27 +303,27 @@
       <div class="beat">
         <div class="beat-tag">0.0s – 1.0s</div>
         <h4>Core Ignition</h4>
-        <p>The cyan neural core scales in over the halo base while gold & cyan gyro rings spin up and 6 titanium bus pins extend.</p>
+        <p>The warm creme neural core scales in over the halo base while gold &amp; creme gyro rings spin up and 6 titanium bus pins extend.</p>
       </div>
       <div class="beat">
         <div class="beat-tag">1.0s – 3.0s</div>
         <h4>Armor Assembly</h4>
-        <p>8 chamfered obsidian corner blocks swoop in diagonally, twist into lock, and reveal glowing cyan energy seam rails.</p>
+        <p>8 chamfered obsidian corner blocks swoop in diagonally, twist into lock, and reveal luminous creme energy seam rails.</p>
       </div>
       <div class="beat">
         <div class="beat-tag">3.0s – 4.5s</div>
-        <h4>Face Plates &amp; AI Lock</h4>
-        <p>6 cobalt aperture plates snap onto every face before the 3D "AI" emblem spins into the front hero bezel.</p>
+        <h4>Face Plates &amp; SRIJITA Lock</h4>
+        <p>6 deep indigo aperture plates snap onto every face before the 3D "SRIJITA" emblem spins into the wide front bezel.</p>
       </div>
       <div class="beat">
         <div class="beat-tag">4.5s – 6.0s</div>
         <h4>Hero Reveal</h4>
-        <p>The camera settles into a smooth orbital showcase as the finished AI cube levitates and pulses.</p>
+        <p>The camera settles into a smooth orbital showcase as the finished SRIJITA cube levitates and pulses.</p>
       </div>
     </div>
 
     <footer>
-      Built with <a href="https://sculta.org" target="_blank" rel="noopener">Sculta</a> · Parametric 3D modeling &amp; motion graphics from text recipes.
+      Built by Srijita with <a href="https://sculta.org" target="_blank" rel="noopener">Sculta</a> · Parametric 3D modeling &amp; motion graphics.
     </footer>
   </div>
 </body>
